@@ -2,6 +2,8 @@
 
 This repo is now set up so the production team can import GDC 2026 events with minimal glue code.
 
+Published source repo: `https://github.com/How1337ItIs/plan-wtf-gdc-2026-integration`
+
 ## Generated artifacts
 
 - `data/planwtf_gdc_2026_events.json`
@@ -41,6 +43,14 @@ python3 source/parse_gdc_to_planwtf.py
 - Use `integrate.example.js` helpers.
 - Preferred loader: `loadGdc2026PlanWtfBundle()`.
 - Merge helper: `mergeImportedEvents(existingEvents, importedEvents)`.
+
+## Release checklist for the real team
+
+1. Re-run generator: `python3 source/parse_gdc_to_planwtf.py`.
+2. Confirm `event_count` in `data/planwtf_gdc_2026_events.json` matches SQL seed row count.
+3. Apply `sql/001_planwtf_gdc_2026_seed.sql` in staging.
+4. Validate map/list/table rendering against imported rows.
+5. Apply production import and (optional) core-table merge.
 
 ## Normalized event shape
 

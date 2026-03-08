@@ -2,6 +2,8 @@
 
 Local, handoff-ready integration of GDC 2026 events for plan.wtf.
 
+Public repository: `https://github.com/How1337ItIs/plan-wtf-gdc-2026-integration`
+
 ## What this repo now provides
 
 - Cleaned, deduped canonical event feed generated from `source/gdc_2026_master_list.md`
@@ -50,3 +52,10 @@ Open `http://localhost:8080`.
 4. Use `data/planwtf_gdc_2026_events.json` as source of truth for frontend imports.
 
 Detailed instructions: `docs/PLAN_WTF_INTEGRATION_README.md`.
+
+## Handoff checklist
+
+1. Confirm `python3 source/parse_gdc_to_planwtf.py` runs cleanly after any source edits.
+2. Verify `data/planwtf_gdc_2026_events.json` event count matches SQL seed row count.
+3. Import SQL seed into staging DB and validate event rendering.
+4. Merge via adapter (`integrate.example.js`) or core-table template SQL.
