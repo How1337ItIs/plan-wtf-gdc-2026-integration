@@ -1,0 +1,726 @@
+[
+  {
+    "location": "Yerba Buena Gardens",
+    "event_count": 23
+  },
+  {
+    "location": "The Howard SF",
+    "event_count": 16
+  },
+  {
+    "location": "Moscone Center",
+    "event_count": 6
+  },
+  {
+    "location": "222 2nd St",
+    "event_count": 5
+  },
+  {
+    "location": "Main entrance, GDC Info Booth",
+    "event_count": 5
+  },
+  {
+    "location": "Moscone West",
+    "event_count": 5
+  },
+  {
+    "location": "Offsite/online matchmaking",
+    "event_count": 5
+  },
+  {
+    "location": "5th & Market St",
+    "event_count": 4
+  },
+  {
+    "location": "Center for Architecture",
+    "event_count": 4
+  },
+  {
+    "location": "Ecosystem Coworking",
+    "event_count": 4
+  },
+  {
+    "location": "GDC Main Stage, North Hall",
+    "event_count": 4
+  },
+  {
+    "location": "Blue Shield of California Theater at YBCA",
+    "event_count": 3
+  },
+  {
+    "location": "DNA Lounge",
+    "event_count": 3
+  },
+  {
+    "location": "Moscone",
+    "event_count": 3
+  },
+  {
+    "location": "Yerba Buena Gardens (behind Carousel)",
+    "event_count": 3
+  },
+  {
+    "location": "715 Harrison Event Space",
+    "event_count": 2
+  },
+  {
+    "location": "AMC Metreon Theater",
+    "event_count": 2
+  },
+  {
+    "location": "BuzzWorks",
+    "event_count": 2
+  },
+  {
+    "location": "Children's Creativity Museum",
+    "event_count": 2
+  },
+  {
+    "location": "Exploratorium",
+    "event_count": 2
+  },
+  {
+    "location": "Festival Hall, Moscone",
+    "event_count": 2
+  },
+  {
+    "location": "Frontier Tower",
+    "event_count": 2
+  },
+  {
+    "location": "Harrington's Bar and Grill",
+    "event_count": 2
+  },
+  {
+    "location": "Local Tap",
+    "event_count": 2
+  },
+  {
+    "location": "Moscone South, Room 301",
+    "event_count": 2
+  },
+  {
+    "location": "Online",
+    "event_count": 2
+  },
+  {
+    "location": "Southside Spirit House",
+    "event_count": 2
+  },
+  {
+    "location": "SPIN San Francisco",
+    "event_count": 2
+  },
+  {
+    "location": "The Clubhaus",
+    "event_count": 2
+  },
+  {
+    "location": "The Howard SF, 661 Howard St",
+    "event_count": 2
+  },
+  {
+    "location": "W Hotel Lobby",
+    "event_count": 2
+  },
+  {
+    "location": "1 Ferry Building",
+    "event_count": 1
+  },
+  {
+    "location": "101 Natoma St",
+    "event_count": 1
+  },
+  {
+    "location": "1100 Sansome St",
+    "event_count": 1
+  },
+  {
+    "location": "149 New Montgomery, 4th Floor",
+    "event_count": 1
+  },
+  {
+    "location": "201 Spear St",
+    "event_count": 1
+  },
+  {
+    "location": "220 Montgomery St #148",
+    "event_count": 1
+  },
+  {
+    "location": "221 Fourth St",
+    "event_count": 1
+  },
+  {
+    "location": "446 Valencia St (Eclectic Box)",
+    "event_count": 1
+  },
+  {
+    "location": "488 Bryant St",
+    "event_count": 1
+  },
+  {
+    "location": "530 Bush St",
+    "event_count": 1
+  },
+  {
+    "location": "715 Harrison",
+    "event_count": 1
+  },
+  {
+    "location": "715 Harrison Event Space, 715 Harrison St",
+    "event_count": 1
+  },
+  {
+    "location": "717 Market St #100",
+    "event_count": 1
+  },
+  {
+    "location": "78 Gough St",
+    "event_count": 1
+  },
+  {
+    "location": "845 Howard St",
+    "event_count": 1
+  },
+  {
+    "location": "965 Clay St",
+    "event_count": 1
+  },
+  {
+    "location": "AMC Metreon 16, 135 4th St #3000",
+    "event_count": 1
+  },
+  {
+    "location": "Asian Art Museum",
+    "event_count": 1
+  },
+  {
+    "location": "B San Francisco",
+    "event_count": 1
+  },
+  {
+    "location": "B San Francisco, 720 Howard St",
+    "event_count": 1
+  },
+  {
+    "location": "Barbarossa Lounge, 714 Montgomery St",
+    "event_count": 1
+  },
+  {
+    "location": "Barebottle Beer Garden / Salesforce Park",
+    "event_count": 1
+  },
+  {
+    "location": "Bartlett Hall",
+    "event_count": 1
+  },
+  {
+    "location": "Behind LeRoy King Carousel, 221 4th St",
+    "event_count": 1
+  },
+  {
+    "location": "Bender's Bar & Grill, 806 S Van Ness Ave",
+    "event_count": 1
+  },
+  {
+    "location": "Berkeley-Haas Entrepreneurship Program",
+    "event_count": 1
+  },
+  {
+    "location": "California Academy of Sciences",
+    "event_count": 1
+  },
+  {
+    "location": "California Pizza Kitchen, 53 3rd St",
+    "event_count": 1
+  },
+  {
+    "location": "Center for Architecture, 140 Sutter St",
+    "event_count": 1
+  },
+  {
+    "location": "Children's Creativity Center, 221 4th St (Upper Floor)",
+    "event_count": 1
+  },
+  {
+    "location": "City View at Metreon, 135 4th St",
+    "event_count": 1
+  },
+  {
+    "location": "Compass Family Services, 37 Grove St",
+    "event_count": 1
+  },
+  {
+    "location": "CrossFit Golden Gate, 1946 Van Ness Ave",
+    "event_count": 1
+  },
+  {
+    "location": "Crunchyroll, 444 Bush St",
+    "event_count": 1
+  },
+  {
+    "location": "Digital Garage US",
+    "event_count": 1
+  },
+  {
+    "location": "Digital Garage US, 717 Market St #100",
+    "event_count": 1
+  },
+  {
+    "location": "Dirty Habit / Hotel Zelos",
+    "event_count": 1
+  },
+  {
+    "location": "DNA Lounge, 375 11th St",
+    "event_count": 1
+  },
+  {
+    "location": "Dogpatch Boulders",
+    "event_count": 1
+  },
+  {
+    "location": "Dogpatch Boulders, 2573 3rd St",
+    "event_count": 1
+  },
+  {
+    "location": "Dolores Park, 19th & Dolores St",
+    "event_count": 1
+  },
+  {
+    "location": "Elan Event Venue, 839 Howard St",
+    "event_count": 1
+  },
+  {
+    "location": "Emporium Arcade Bar",
+    "event_count": 1
+  },
+  {
+    "location": "Fang",
+    "event_count": 1
+  },
+  {
+    "location": "Fermentation Lab Japantown",
+    "event_count": 1
+  },
+  {
+    "location": "Fermentation Lab Japantown, 1700A Post St",
+    "event_count": 1
+  },
+  {
+    "location": "Ferry Building",
+    "event_count": 1
+  },
+  {
+    "location": "Fifth Arrow",
+    "event_count": 1
+  },
+  {
+    "location": "Finix HQ",
+    "event_count": 1
+  },
+  {
+    "location": "Founder's Inc",
+    "event_count": 1
+  },
+  {
+    "location": "Frontier Tower, 995 Market St",
+    "event_count": 1
+  },
+  {
+    "location": "Game Post, 689 3rd St",
+    "event_count": 1
+  },
+  {
+    "location": "Golden Gate Taproom, 449 Powell St",
+    "event_count": 1
+  },
+  {
+    "location": "Gray Area / Grand Theater",
+    "event_count": 1
+  },
+  {
+    "location": "Gray Area / Grand Theater, 2665 Mission St",
+    "event_count": 1
+  },
+  {
+    "location": "Harlan Records",
+    "event_count": 1
+  },
+  {
+    "location": "Hyatt Regency Downtown SOMA",
+    "event_count": 1
+  },
+  {
+    "location": "Hyatt Regency San Francisco",
+    "event_count": 1
+  },
+  {
+    "location": "InterContinental Hotel Ballroom A",
+    "event_count": 1
+  },
+  {
+    "location": "Ippudo ramen",
+    "event_count": 1
+  },
+  {
+    "location": "Iron Horse Cocktails, 25 Maiden Ln",
+    "event_count": 1
+  },
+  {
+    "location": "Kalayaan Hall, Philippine Center",
+    "event_count": 1
+  },
+  {
+    "location": "Lake Merritt Amphitheater, Oakland",
+    "event_count": 1
+  },
+  {
+    "location": "M POT",
+    "event_count": 1
+  },
+  {
+    "location": "Marriott Marquis",
+    "event_count": 1
+  },
+  {
+    "location": "Marriott Marquis, 780 Mission St",
+    "event_count": 1
+  },
+  {
+    "location": "Mayes Oyster House",
+    "event_count": 1
+  },
+  {
+    "location": "Minna Gallery",
+    "event_count": 1
+  },
+  {
+    "location": "Mission Playground Soccer Field, 19th & Linda St",
+    "event_count": 1
+  },
+  {
+    "location": "Modernist",
+    "event_count": 1
+  },
+  {
+    "location": "Modi",
+    "event_count": 1
+  },
+  {
+    "location": "Monarch",
+    "event_count": 1
+  },
+  {
+    "location": "Monarch, 101 6th St",
+    "event_count": 1
+  },
+  {
+    "location": "Moscone Center Community Room 2",
+    "event_count": 1
+  },
+  {
+    "location": "Moscone Exhibit Level, GDC Commons Community Space 1, Hall D, Room 9",
+    "event_count": 1
+  },
+  {
+    "location": "Moscone South Upper Level",
+    "event_count": 1
+  },
+  {
+    "location": "Moscone South, Room 203",
+    "event_count": 1
+  },
+  {
+    "location": "Moscone West 3rd Floor",
+    "event_count": 1
+  },
+  {
+    "location": "Moscone West Center Rooms 2006/2008",
+    "event_count": 1
+  },
+  {
+    "location": "Natoma Cabana",
+    "event_count": 1
+  },
+  {
+    "location": "Noisebridge",
+    "event_count": 1
+  },
+  {
+    "location": "Novella / Novela, 662 Mission St",
+    "event_count": 1
+  },
+  {
+    "location": "One Sansome St",
+    "event_count": 1
+  },
+  {
+    "location": "Oracle Park",
+    "event_count": 1
+  },
+  {
+    "location": "Outside Moscone West",
+    "event_count": 1
+  },
+  {
+    "location": "Palace Hotel SF",
+    "event_count": 1
+  },
+  {
+    "location": "Pawn Shop, 993 Mission St",
+    "event_count": 1
+  },
+  {
+    "location": "Persona, 685 Sutter St",
+    "event_count": 1
+  },
+  {
+    "location": "Pie Punks, 145 2nd St",
+    "event_count": 1
+  },
+  {
+    "location": "Press Club",
+    "event_count": 1
+  },
+  {
+    "location": "Provided on RSVP (GC 20th-floor HQ)",
+    "event_count": 1
+  },
+  {
+    "location": "Provided on RSVP (outdoor undercover)",
+    "event_count": 1
+  },
+  {
+    "location": "Public Works",
+    "event_count": 1
+  },
+  {
+    "location": "R & G Lounge, 631 Kearny St",
+    "event_count": 1
+  },
+  {
+    "location": "Reed Smith LLP",
+    "event_count": 1
+  },
+  {
+    "location": "Rickshaw Stop, 155 Fell St",
+    "event_count": 1
+  },
+  {
+    "location": "Ritz Carlton Hotel",
+    "event_count": 1
+  },
+  {
+    "location": "Rive HQ",
+    "event_count": 1
+  },
+  {
+    "location": "Roka Akor, 801 Montgomery St",
+    "event_count": 1
+  },
+  {
+    "location": "Salesforce Park Amphitheater Main Lawn",
+    "event_count": 1
+  },
+  {
+    "location": "Saluhall / IKEA 2nd Floor",
+    "event_count": 1
+  },
+  {
+    "location": "Saluhall Market, 945 Market St",
+    "event_count": 1
+  },
+  {
+    "location": "Saluhall SF, 945 Market St (Floor 2)",
+    "event_count": 1
+  },
+  {
+    "location": "Samesun SF",
+    "event_count": 1
+  },
+  {
+    "location": "SF (eGames Lab)",
+    "event_count": 1
+  },
+  {
+    "location": "ShareTea Metreon",
+    "event_count": 1
+  },
+  {
+    "location": "Sister Cities sign, 5th & Market St",
+    "event_count": 1
+  },
+  {
+    "location": "Skylark",
+    "event_count": 1
+  },
+  {
+    "location": "Soma Restaurant & Bar",
+    "event_count": 1
+  },
+  {
+    "location": "SOMArts",
+    "event_count": 1
+  },
+  {
+    "location": "Southern Pacific Brewing",
+    "event_count": 1
+  },
+  {
+    "location": "SPIN San Francisco, 690 Folsom St #100",
+    "event_count": 1
+  },
+  {
+    "location": "Square Pie Guys",
+    "event_count": 1
+  },
+  {
+    "location": "Star Level",
+    "event_count": 1
+  },
+  {
+    "location": "Syzygy SF",
+    "event_count": 1
+  },
+  {
+    "location": "Tempest Bar & Box Kitchen, 431 Natoma St",
+    "event_count": 1
+  },
+  {
+    "location": "Temple Nightclub",
+    "event_count": 1
+  },
+  {
+    "location": "Terra Gallery, 511 Harrison St",
+    "event_count": 1
+  },
+  {
+    "location": "The Faight Collective",
+    "event_count": 1
+  },
+  {
+    "location": "The Fold",
+    "event_count": 1
+  },
+  {
+    "location": "The Foundry SF, 1425 Folsom St",
+    "event_count": 1
+  },
+  {
+    "location": "The Great Northern, 119 Utah St",
+    "event_count": 1
+  },
+  {
+    "location": "The Harlequin",
+    "event_count": 1
+  },
+  {
+    "location": "The LeRoy King Carousel",
+    "event_count": 1
+  },
+  {
+    "location": "The Lookout, 3600 16th St",
+    "event_count": 1
+  },
+  {
+    "location": "The Lost Church, 988 Columbus Ave",
+    "event_count": 1
+  },
+  {
+    "location": "The MADE, Oakland",
+    "event_count": 1
+  },
+  {
+    "location": "The Midway, 900 Marin St",
+    "event_count": 1
+  },
+  {
+    "location": "The Mint Karaoke Lounge, 1942 Market St",
+    "event_count": 1
+  },
+  {
+    "location": "The Pawn Shop",
+    "event_count": 1
+  },
+  {
+    "location": "The Ritz-Carlton Club",
+    "event_count": 1
+  },
+  {
+    "location": "The Ritz-Carlton, San Francisco",
+    "event_count": 1
+  },
+  {
+    "location": "The Savoy Tivoli",
+    "event_count": 1
+  },
+  {
+    "location": "The St. Regis San Francisco",
+    "event_count": 1
+  },
+  {
+    "location": "Thee Parkside",
+    "event_count": 1
+  },
+  {
+    "location": "tiat",
+    "event_count": 1
+  },
+  {
+    "location": "Uno Dos Tacos",
+    "event_count": 1
+  },
+  {
+    "location": "Victoria Theatre",
+    "event_count": 1
+  },
+  {
+    "location": "W San Francisco",
+    "event_count": 1
+  },
+  {
+    "location": "Werqwise",
+    "event_count": 1
+  },
+  {
+    "location": "West Hall Level 3",
+    "event_count": 1
+  },
+  {
+    "location": "Wine Down SF, 685 Folsom St",
+    "event_count": 1
+  },
+  {
+    "location": "Yerba Buena Gardens / MLK Memorial Waterfall",
+    "event_count": 1
+  },
+  {
+    "location": "Yerba Buena Gardens / near Metreon doors",
+    "event_count": 1
+  },
+  {
+    "location": "Yerba Buena Gardens / Shaking Man sculpture",
+    "event_count": 1
+  },
+  {
+    "location": "Yerba Buena Gardens / Stone Stage",
+    "event_count": 1
+  },
+  {
+    "location": "Yerba Buena Gardens / tented area alongside Off The Grid",
+    "event_count": 1
+  },
+  {
+    "location": "Yerba Buena Gardens Theater",
+    "event_count": 1
+  },
+  {
+    "location": "Yerba Buena Gardens Waterfall",
+    "event_count": 1
+  },
+  {
+    "location": "ZHUZH BAR",
+    "event_count": 1
+  }
+]

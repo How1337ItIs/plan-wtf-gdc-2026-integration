@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GDC 2026 Side Events — plan.wtf integration mockup</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0c0c0c;
+      --surface: #141414;
+      --card: #1a1a1a;
+      --border: #2a2a2a;
+      --text: #e5e5e5;
+      --muted: #737373;
+      --accent: #f59e0b;
+      --accent-dim: rgba(245, 158, 11, 0.15);
+      --radius: 10px;
+      --font-head: 'Syne', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.5;
+    }
+    .noise {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.03;
+      background: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    .app {
+      position: relative;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 3rem;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1rem 1.5rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .logo {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .logo span { color: var(--accent); }
+    h1 {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: clamp(1.5rem, 4vw, 2rem);
+      letter-spacing: -0.03em;
+      margin: 0;
+      flex: 1;
+    }
+    .view-tabs {
+      display: flex;
+      gap: 0.25rem;
+      background: var(--surface);
+      padding: 4px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+    .view-tabs button {
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 500;
+      padding: 0.5rem 1rem;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      transition: color 0.2s, background 0.2s;
+    }
+    .view-tabs button:hover { color: var(--text); }
+    .view-tabs button.active {
+      background: var(--accent-dim);
+      color: var(--accent);
+    }
+    .meta {
+      font-size: 0.875rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+    .meta strong { color: var(--text); }
+    .view { display: none; }
+    .view.active { display: block; }
+    /* List */
+    .list-grid {
+      display: grid;
+      gap: 0.75rem;
+    }
+    .event-card {
+      display: block;
+      padding: 1rem 1.25rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .event-card:hover {
+      border-color: var(--accent);
+      background: rgba(26, 26, 26, 0.9);
+    }
+    .event-card .name {
+      font-weight: 600;
+      font-size: 1rem;
+      margin-bottom: 0.35rem;
+      line-height: 1.3;
+    }
+    .event-card .detail {
+      font-size: 0.8125rem;
+      color: var(--muted);
+    }
+    .event-card .detail span + span::before { content: ' · '; color: var(--border); }
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--card);
+    }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 0.75rem 1rem; text-align: left; border-bottom: 1px solid var(--border); }
+    th {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      background: var(--surface);
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(245, 158, 11, 0.04); }
+    td a { color: var(--accent); text-decoration: none; }
+    td a:hover { text-decoration: underline; }
+    .table-wrap td:nth-child(1) { font-weight: 500; max-width: 280px; }
+    /* Map placeholder */
+    .map-placeholder {
+      min-height: 420px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--card);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      color: var(--muted);
+      font-size: 0.9375rem;
+      text-align: center;
+      padding: 2rem;
+    }
+    .map-placeholder p { margin: 0 0 0.5rem; }
+    .map-placeholder code { font-size: 0.8125rem; color: var(--accent); }
+    .loading {
+      text-align: center;
+      padding: 3rem;
+      color: var(--muted);
+    }
+    .error {
+      padding: 1rem;
+      background: rgba(220, 38, 38, 0.1);
+      border: 1px solid rgba(220, 38, 38, 0.3);
+      border-radius: var(--radius);
+      color: #fca5a5;
+      margin-bottom: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="app">
+    <header>
+      <div class="logo">plan.<span>wtf</span></div>
+      <h1>GDC 2026 Side Events</h1>
+      <div class="view-tabs" role="tablist">
+        <button type="button" role="tab" aria-selected="false" data-view="map">Map</button>
+        <button type="button" role="tab" aria-selected="true" data-view="list">List</button>
+        <button type="button" role="tab" aria-selected="false" data-view="table">Table</button>
+      </div>
+    </header>
+    <div id="meta" class="meta"></div>
+    <div id="error" class="error" style="display: none;"></div>
+    <div id="loading" class="loading">Loading events…</div>
+    <div id="content" style="display: none;">
+      <div id="view-map" class="view" role="tabpanel">
+        <div class="map-placeholder">
+          <p>Map view</p>
+          <p>Use <code>data/gdc_2026_venues_reference.json</code> with Mapbox/Google Maps for geocoding and pins.</p>
+        </div>
+      </div>
+      <div id="view-list" class="view active" role="tabpanel">
+        <div id="list-grid" class="list-grid"></div>
+      </div>
+      <div id="view-table" class="view" role="tabpanel">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Event</th><th>Date</th><th>Time</th><th>Location</th><th>Link</th></tr></thead>
+            <tbody id="table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var EMBEDDED = {"conference":"GDC 2026","conference_dates":"2026-03-09 to 2026-03-13","venue":"Moscone Center, San Francisco","event_count":50,"events":[
+        {"name":"Opening Night at the Ballpark","date":"2026-03-09","time_display":"6:00–10:00pm","location":"Oracle Park","url":"https://gdconf.com/gdc-nights/"},
+        {"name":"3rd Annual Developer's Concert","date":"2026-03-10","time_display":"6:30–8:00pm","location":"GDC Main Stage, North Hall","url":"https://schedule.gdconf.com/session/3rd-annual-developers-concert/917515"},
+        {"name":"28th Annual Independent Games Festival Awards","date":"2026-03-11","time_display":"6:30–8:00pm","location":"GDC Main Stage, North Hall","url":"https://schedule.gdconf.com/session/28th-annual-independent-games-festival-awards/917873"},
+        {"name":"Festival Keynote: An Odyssey in Building Games That Last","date":"2026-03-12","time_display":"9:00–9:50am","location":"GDC Main Stage, North Hall","url":"https://schedule.gdconf.com/sessions"},
+        {"name":"26th Annual Game Developers Choice Awards","date":"2026-03-12","time_display":"6:30–8:00pm","location":"GDC Main Stage, North Hall","url":"https://schedule.gdconf.com/session/26th-annual-game-developers-choice-awards/917874"},
+        {"name":"Festival Hall","date":"2026-03-11","time_display":"10:00am–6:00pm","location":"Moscone","url":"https://gdconf.com/festival-hall/"},
+        {"name":"Luminaries Speaker Series","date":"2026-03-10","time_display":"10:30am–4:40pm","location":"Blue Shield of California Theater at YBCA","url":"https://gdconf.com/luminaries-speaker-series/"},
+        {"name":"The Jam @ GDC (GGJ × GDC)","date":"2026-03-11","time_display":null,"location":"Festival Hall, Moscone","url":"https://gdconf.com/the-jam-gdc/"},
+        {"name":"Xsolla Clubhouse","date":"2026-03-09","time_display":"Mon–Fri, 9:00am–3:00pm","location":"The Howard SF","url":"https://xsolla.com/events/gdc26"},
+        {"name":"Xsolla Speaking Sessions","date":"2026-03-09","time_display":"Mon–Thu, 10:00am–5:00pm","location":"The Howard SF","url":"https://xsolla.com/events/gdc26"},
+        {"name":"Opening Night at the Ballpark","date":"2026-03-09","time_display":"6:00–10:00pm","location":"Oracle Park","url":"https://gdconf.com/gdc-nights/"},
+        {"name":"DNA Lounge","date":"2026-03-09","time_display":"9:00pm–2:00am","location":"DNA Lounge","url":"https://www.dnalounge.com/calendar/"},
+        {"name":"Yerba Buena Gardens","date":"2026-03-10","time_display":"10:00am–6:00pm","location":"Yerba Buena Gardens","url":""},
+        {"name":"GDC Main Stage","date":"2026-03-11","time_display":"6:30–8:00pm","location":"North Hall","url":""},
+        {"name":"Festival Hall","date":"2026-03-13","time_display":"10:00am–3:00pm","location":"Moscone","url":"https://gdconf.com/festival-hall/"}
+      ]};
+
+      function render(data) {
+        var events = data.events || [];
+        var meta = document.getElementById('meta');
+        var compiled = data.compiled ? (' · compiled ' + data.compiled) : '';
+        meta.innerHTML = '<strong>' + (data.conference || 'GDC 2026') + '</strong> — ' + (data.conference_dates || '') + ' · ' + (data.venue || '') + ' · <strong>' + events.length + '</strong> events' + compiled;
+        var listGrid = document.getElementById('list-grid');
+        var tableBody = document.getElementById('table-body');
+        listGrid.innerHTML = '';
+        tableBody.innerHTML = '';
+        events.forEach(function (e) {
+          var timeStr = e.time_display || e.start_time || '—';
+          listGrid.innerHTML += '<a class="event-card" href="' + (e.url || '#') + '" target="_blank" rel="noopener">' +
+            '<div class="name">' + escapeHtml(e.name) + '</div>' +
+            '<div class="detail"><span>' + (e.date || '') + '</span><span>' + timeStr + '</span><span>' + escapeHtml(e.location || '') + '</span></div></a>';
+          tableBody.innerHTML += '<tr><td>' + escapeHtml(e.name) + '</td><td>' + (e.date || '') + '</td><td>' + timeStr + '</td><td>' + escapeHtml(e.location || '') + '</td><td>' + (e.url ? '<a href="' + e.url + '" target="_blank" rel="noopener">Link</a>' : '—') + '</td></tr>';
+        });
+        document.getElementById('loading').style.display = 'none';
+        document.getElementById('content').style.display = 'block';
+      }
+      function toLegacyShape(payload) {
+        if (!payload || !payload.events || !payload.events.length) return payload || {};
+        var first = payload.events[0];
+        if (!Object.prototype.hasOwnProperty.call(first, 'title')) return payload;
+        return {
+          conference: payload.conference,
+          conference_dates: payload.conference_dates,
+          venue: payload.venue,
+          compiled: payload.compiled,
+          event_count: payload.event_count,
+          events: payload.events.map(function (e) {
+            return {
+              name: e.title || '',
+              date: e.start_date || e.date || '',
+              start_time: e.start_time || '',
+              end_time: e.end_time || '',
+              time_display: e.time_display || '',
+              location: e.location_text || e.venue || '',
+              url: e.url || '',
+              price: e.price_text || '',
+              notes: e.notes || ''
+            };
+          })
+        };
+      }
+      function escapeHtml(s) {
+        if (!s) return '';
+        var div = document.createElement('div');
+        div.textContent = s;
+        return div.innerHTML;
+      }
+      function showError(msg) {
+        document.getElementById('loading').style.display = 'none';
+        var el = document.getElementById('error');
+        el.textContent = msg;
+        el.style.display = 'block';
+      }
+      fetch('data/planwtf_gdc_2026_events.json')
+        .then(function (r) { return r.ok ? r.json() : Promise.reject(new Error(r.status)); })
+        .then(function (data) { render(toLegacyShape(data)); })
+        .catch(function () {
+          fetch('data/gdc_2026_events.json')
+            .then(function (r) { return r.ok ? r.json() : Promise.reject(new Error(r.status)); })
+            .then(render)
+            .catch(function () { render(EMBEDDED); document.getElementById('loading').style.display = 'none'; document.getElementById('content').style.display = 'block'; });
+        });
+      document.querySelectorAll('.view-tabs button').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var v = btn.getAttribute('data-view');
+          document.querySelectorAll('.view-tabs button').forEach(function (b) { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
+          btn.classList.add('active'); btn.setAttribute('aria-selected', 'true');
+          document.querySelectorAll('.view').forEach(function (panel) { panel.classList.remove('active'); });
+          var panel = document.getElementById('view-' + v);
+          if (panel) panel.classList.add('active');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
